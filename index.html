@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Personal Expense Tracker</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>💰 Expense Tracker</h1>
+        <div class="balance-display">
+          <div>Current Balance</div>
+          <div class="balance-amount" id="balance">$0.00</div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="form-section">
+          <h3>Add New Transaction</h3>
+          <form id="expense-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="description">Description</label>
+                <input
+                  type="text"
+                  id="description"
+                  placeholder="e.g., Coffee, Salary, etc."
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="amount">Amount</label>
+                <input
+                  type="number"
+                  id="amount"
+                  step="0.01"
+                  placeholder="0.00"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                  <option value="">Select Category</option>
+                  <option value="food">🍕 Food</option>
+                  <option value="transport">🚗 Transport</option>
+                  <option value="entertainment">🎬 Entertainment</option>
+                  <option value="shopping">🛍️ Shopping</option>
+                  <option value="bills">💡 Bills</option>
+                  <option value="salary">💼 Salary</option>
+                  <option value="freelance">💻 Freelance</option>
+                  <option value="other">📝 Other</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary add-btn">Add</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>
+                  <input type="radio" name="type" value="expense" checked />
+                  Expense
+                </label>
+              </div>
+              <div class="form-group">
+                <label>
+                  <input type="radio" name="type" value="income" /> Income
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="stats-section">
+          <div class="stat-card income">
+            <div class="stat-value" id="total-income">$0.00</div>
+            <div class="stat-label">Total Income</div>
+          </div>
+          <div class="stat-card expense">
+            <div class="stat-value" id="total-expenses">$0.00</div>
+            <div class="stat-label">Total Expenses</div>
+          </div>
+        </div>
+
+        <div class="expenses-section">
+          <div class="section-header">
+            <h3 class="section-title">Recent Transactions</h3>
+            <div class="filters">
+              <div class="filter-group">
+                <label>Filter by Category</label>
+                <select id="filter-category" class="filter filter-category">
+                  <option value="all categories">All Categories</option>
+                  <option value="food">Food</option>
+                  <option value="transport">Transport</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="bills">Bills</option>
+                  <option value="salary">Salary</option>
+                  <option value="freelance">Freelance</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>Filter by Type</label>
+                <select id="filter-type" class="filter filter-type">
+                  <option value="all types">All Types</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label>Search</label>
+                <input
+                  type="text"
+                  id="search-input"
+                  placeholder="Search transactions..."
+                />
+              </div>
+            </div>
+          </div>
+          <div class="expenses-list" id="expenses-list">
+            <div class="empty-state">
+              <div>📊</div>
+              <p>No transactions yet. Add your first transaction above!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
